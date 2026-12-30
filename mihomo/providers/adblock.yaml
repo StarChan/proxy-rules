@@ -1,0 +1,12 @@
+# ADBLOCK Mihomo classical provider (V3.0.0 · 2026-12-30)
+payload:
+  - "DOMAIN-SUFFIX,ingest.sentry.io"
+  - "DOMAIN-SUFFIX,ingest.us.sentry.io"
+  - "DOMAIN-SUFFIX,ingest.de.sentry.io"
+  - "DOMAIN,static.cloudflareinsights.com"
+  - "DOMAIN,app-analytics-services.com"
+  - "DOMAIN,googleads.g.doubleclick-cn.net"
+  - "DOMAIN-SUFFIX,app-ads-services.com"
+  - "DOMAIN-SUFFIX,hightouch-events.com"
+  - "DOMAIN-SUFFIX,hotjar.com"
+  - "DOMAIN-SUFFIX,adjust.com"

@@ -1,0 +1,462 @@
+# MultiNode-AI Mihomo Override YAML (V3.0.0 · 2026-12-30)
+# Compatible with Clash Verge Rev (Windows) and FlClash (Android)
+# Required proxy node names in subscription: ASIA-MAIN, ORACLE-TOKYO, GCP-US
+# policy_digest: 0552fbfd44f7e57b
+
+ipv6: false
+dns:
+  enable: true
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  respect-rules: true
+  proxy-server-nameserver:
+    - "https://223.5.5.5/dns-query"
+    - "https://223.6.6.6/dns-query"
+  nameserver:
+    - "https://223.5.5.5/dns-query"
+    - "https://223.6.6.6/dns-query"
+sniffer:
+  enable: true
+  sniff:
+    HTTP:
+      ports:
+        - 80
+        - 8080-8880
+      override-destination: true
+    TLS:
+      ports:
+        - 443
+        - 8443
+proxy-groups:
+  - name: AI
+    type: select
+    proxies:
+      - GCP-US
+      - ASIA-MAIN
+      - ORACLE-TOKYO
+  - name: STREAMING
+    type: fallback
+    proxies:
+      - ASIA-MAIN
+      - ORACLE-TOKYO
+    url: "http://www.gstatic.com/generate_204"
+    interval: 300
+  - name: APPLE_AI
+    type: select
+    proxies:
+      - ASIA-MAIN
+      - ORACLE-TOKYO
+      - GCP-US
+  - name: CRYPTO
+    type: fallback
+    proxies:
+      - ASIA-MAIN
+      - ORACLE-TOKYO
+    url: "http://www.gstatic.com/generate_204"
+    interval: 300
+  - name: TELEGRAM
+    type: fallback
+    proxies:
+      - ASIA-MAIN
+      - ORACLE-TOKYO
+    url: "http://www.gstatic.com/generate_204"
+    interval: 300
+  - name: APPLE
+    type: select
+    proxies:
+      - DIRECT
+      - ASIA-MAIN
+      - ORACLE-TOKYO
+  - name: DEVELOPER
+    type: fallback
+    proxies:
+      - ASIA-MAIN
+      - ORACLE-TOKYO
+    url: "http://www.gstatic.com/generate_204"
+    interval: 300
+  - name: OVERSEAS
+    type: fallback
+    proxies:
+      - ASIA-MAIN
+      - ORACLE-TOKYO
+    url: "http://www.gstatic.com/generate_204"
+    interval: 300
+  - name: ADBLOCK
+    type: select
+    proxies:
+      - REJECT
+      - DIRECT
+rule-providers:
+  acl4ssr_local_area_network:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    url: "https://cdn.jsdelivr.net/gh/ACL4SSR/ACL4SSR@master/Clash/LocalAreaNetwork.list"
+    path: ./ruleset/acl4ssr_local_area_network.list
+  bm7_openai:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    url: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/OpenAI/OpenAI.list"
+    path: ./ruleset/bm7_openai.list
+  bm7_claude:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    url: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Claude/Claude.list"
+    path: ./ruleset/bm7_claude.list
+  bm7_gemini:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    url: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Gemini/Gemini.list"
+    path: ./ruleset/bm7_gemini.list
+  bm7_copilot:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    url: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Copilot/Copilot.list"
+    path: ./ruleset/bm7_copilot.list
+  acl4ssr_unban:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    url: "https://cdn.jsdelivr.net/gh/ACL4SSR/ACL4SSR@master/Clash/UnBan.list"
+    path: ./ruleset/acl4ssr_unban.list
+  acl4ssr_ban_ad:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    url: "https://cdn.jsdelivr.net/gh/ACL4SSR/ACL4SSR@master/Clash/BanAD.list"
+    path: ./ruleset/acl4ssr_ban_ad.list
+  acl4ssr_ban_program_ad:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    url: "https://cdn.jsdelivr.net/gh/ACL4SSR/ACL4SSR@master/Clash/BanProgramAD.list"
+    path: ./ruleset/acl4ssr_ban_program_ad.list
+  acl4ssr_apple:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    url: "https://cdn.jsdelivr.net/gh/ACL4SSR/ACL4SSR@master/Clash/Apple.list"
+    path: ./ruleset/acl4ssr_apple.list
+  acl4ssr_telegram:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    url: "https://cdn.jsdelivr.net/gh/ACL4SSR/ACL4SSR@master/Clash/Telegram.list"
+    path: ./ruleset/acl4ssr_telegram.list
+  acl4ssr_youtube:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    url: "https://cdn.jsdelivr.net/gh/ACL4SSR/ACL4SSR@master/Clash/Ruleset/YouTube.list"
+    path: ./ruleset/acl4ssr_youtube.list
+  acl4ssr_netflix:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    url: "https://cdn.jsdelivr.net/gh/ACL4SSR/ACL4SSR@master/Clash/Ruleset/Netflix.list"
+    path: ./ruleset/acl4ssr_netflix.list
+  bm7_disney:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    url: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Disney/Disney.list"
+    path: ./ruleset/bm7_disney.list
+  acl4ssr_hbo:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    url: "https://cdn.jsdelivr.net/gh/ACL4SSR/ACL4SSR@master/Clash/Ruleset/HBO.list"
+    path: ./ruleset/acl4ssr_hbo.list
+  bm7_amazon_prime_video:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    url: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/AmazonPrimeVideo/AmazonPrimeVideo.list"
+    path: ./ruleset/bm7_amazon_prime_video.list
+  acl4ssr_hulu:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    url: "https://cdn.jsdelivr.net/gh/ACL4SSR/ACL4SSR@master/Clash/Ruleset/Hulu.list"
+    path: ./ruleset/acl4ssr_hulu.list
+  acl4ssr_twitch:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    url: "https://cdn.jsdelivr.net/gh/ACL4SSR/ACL4SSR@master/Clash/Ruleset/Twitch.list"
+    path: ./ruleset/acl4ssr_twitch.list
+  acl4ssr_china_domain:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    url: "https://cdn.jsdelivr.net/gh/ACL4SSR/ACL4SSR@master/Clash/ChinaDomain.list"
+    path: ./ruleset/acl4ssr_china_domain.list
+  acl4ssr_china_media:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    url: "https://cdn.jsdelivr.net/gh/ACL4SSR/ACL4SSR@master/Clash/ChinaMedia.list"
+    path: ./ruleset/acl4ssr_china_media.list
+rules:
+  - "AND,((NETWORK,UDP),(DST-PORT,443)),REJECT"
+  - "IP-CIDR6,::/0,REJECT,no-resolve"
+  - "DST-PORT,853,REJECT"
+  - "DOMAIN,dns.google,OVERSEAS"
+  - "DOMAIN,cloudflare-dns.com,OVERSEAS"
+  - "DOMAIN,mozilla.cloudflare-dns.com,OVERSEAS"
+  - "DOMAIN,dns.quad9.net,OVERSEAS"
+  - "IP-CIDR,127.0.0.0/8,DIRECT,no-resolve"
+  - "IP-CIDR,172.16.0.0/12,DIRECT,no-resolve"
+  - "IP-CIDR,192.168.0.0/16,DIRECT,no-resolve"
+  - "IP-CIDR,10.0.0.0/8,DIRECT,no-resolve"
+  - "IP-CIDR,100.64.0.0/10,DIRECT,no-resolve"
+  - "RULE-SET,acl4ssr_local_area_network,DIRECT,no-resolve"
+  - "DOMAIN-SUFFIX,mi.com,DIRECT"
+  - "DOMAIN-SUFFIX,xiaomi.com,DIRECT"
+  - "DOMAIN-SUFFIX,xiaomi.net,DIRECT"
+  - "DOMAIN-SUFFIX,mi-img.com,DIRECT"
+  - "DOMAIN-SUFFIX,miui.com,DIRECT"
+  - "DOMAIN-SUFFIX,mijia.tech,DIRECT"
+  - "DOMAIN-SUFFIX,xiaomiyoupin.com,DIRECT"
+  - "DOMAIN-SUFFIX,xiaomi.cn,DIRECT"
+  - "DOMAIN-SUFFIX,mi.cn,DIRECT"
+  - "DOMAIN-SUFFIX,xiaoaisound.com,DIRECT"
+  - "DOMAIN-SUFFIX,gov.cn,DIRECT"
+  - "DOMAIN-SUFFIX,12306.cn,DIRECT"
+  - "DOMAIN-SUFFIX,12306.com,DIRECT"
+  - "DOMAIN-SUFFIX,95598.cn,DIRECT"
+  - "DOMAIN-SUFFIX,sgcc.com.cn,DIRECT"
+  - "DOMAIN-SUFFIX,work.weixin.qq.com,DIRECT"
+  - "DOMAIN-SUFFIX,qyapi.weixin.qq.com,DIRECT"
+  - "DOMAIN-SUFFIX,feishu.cn,DIRECT"
+  - "DOMAIN-SUFFIX,larksuite.com,DIRECT"
+  - "DOMAIN-SUFFIX,zhaopin.com,DIRECT"
+  - "DOMAIN-SUFFIX,zhipin.com,DIRECT"
+  - "DOMAIN-SUFFIX,maimai.cn,DIRECT"
+  - "DOMAIN-SUFFIX,icbc.com.cn,DIRECT"
+  - "DOMAIN-SUFFIX,ccb.com,DIRECT"
+  - "DOMAIN-SUFFIX,abchina.com,DIRECT"
+  - "DOMAIN-SUFFIX,boc.cn,DIRECT"
+  - "DOMAIN-SUFFIX,cmbchina.com,DIRECT"
+  - "DOMAIN-SUFFIX,pingan.com,DIRECT"
+  - "DOMAIN-SUFFIX,webank.com,DIRECT"
+  - "DOMAIN-SUFFIX,95516.com,DIRECT"
+  - "DOMAIN-SUFFIX,unionpay.com,DIRECT"
+  - "DOMAIN-SUFFIX,pbcdci.cn,DIRECT"
+  - "DOMAIN-SUFFIX,10jqka.com.cn,DIRECT"
+  - "DOMAIN-SUFFIX,eastmoney.com,DIRECT"
+  - "DOMAIN-SUFFIX,xueqiu.com,DIRECT"
+  - "DOMAIN-SUFFIX,doubao.com,DIRECT"
+  - "DOMAIN-SUFFIX,coze.cn,DIRECT"
+  - "DOMAIN-SUFFIX,volcengine.com,DIRECT"
+  - "DOMAIN-SUFFIX,deepseek.com,DIRECT"
+  - "DOMAIN-SUFFIX,tongyi.com,DIRECT"
+  - "DOMAIN-SUFFIX,qianwen.com,DIRECT"
+  - "DOMAIN-SUFFIX,ima.qq.com,DIRECT"
+  - "DOMAIN-SUFFIX,ima.cn,DIRECT"
+  - "DOMAIN-SUFFIX,moonshot.cn,DIRECT"
+  - "DOMAIN-SUFFIX,cm.steampowered.com,DIRECT"
+  - "DOMAIN-SUFFIX,steamserver.net,DIRECT"
+  - "DOMAIN-SUFFIX,steamcontent.com,DIRECT"
+  - "DOMAIN-SUFFIX,baidupcs.com,DIRECT"
+  - "DOMAIN-SUFFIX,pan.baidu.com,DIRECT"
+  - "DOMAIN-SUFFIX,aliyundrive.com,DIRECT"
+  - "DOMAIN-SUFFIX,alipan.com,DIRECT"
+  - "DOMAIN-SUFFIX,quark.cn,DIRECT"
+  - "DOMAIN-SUFFIX,189.cn,DIRECT"
+  - "DOMAIN-SUFFIX,wo.cn,DIRECT"
+  - "DOMAIN-SUFFIX,bilibili.com,DIRECT"
+  - "DOMAIN-SUFFIX,biliapi.net,DIRECT"
+  - "DOMAIN-SUFFIX,qqlive.com,DIRECT"
+  - "DOMAIN-SUFFIX,v.qq.com,DIRECT"
+  - "DOMAIN-SUFFIX,youku.com,DIRECT"
+  - "DOMAIN-SUFFIX,163.com,DIRECT"
+  - "DOMAIN-SUFFIX,lol.qq.com,DIRECT"
+  - "DOMAIN-SUFFIX,jianying.com,DIRECT"
+  - "DOMAIN-SUFFIX,capcut.cn,DIRECT"
+  - "DOMAIN-SUFFIX,pixcakeai.com,DIRECT"
+  - "DOMAIN-SUFFIX,xingtu.cn,DIRECT"
+  - "DOMAIN-SUFFIX,amap.com,DIRECT"
+  - "DOMAIN-SUFFIX,didiglobal.com,DIRECT"
+  - "DOMAIN-SUFFIX,diditaxi.com.cn,DIRECT"
+  - "DOMAIN-SUFFIX,zuche.com,DIRECT"
+  - "DOMAIN-SUFFIX,1hai.cn,DIRECT"
+  - "DOMAIN-SUFFIX,taobao.com,DIRECT"
+  - "DOMAIN-SUFFIX,jd.com,DIRECT"
+  - "DOMAIN-SUFFIX,pinduoduo.com,DIRECT"
+  - "DOMAIN-SUFFIX,yangkeduo.com,DIRECT"
+  - "DOMAIN-SUFFIX,meituan.com,DIRECT"
+  - "DOMAIN-SUFFIX,dianping.com,DIRECT"
+  - "DOMAIN-SUFFIX,samsclub.cn,DIRECT"
+  - "DOMAIN-SUFFIX,walmartmobile.cn,DIRECT"
+  - "DOMAIN-SUFFIX,idlefish.com,DIRECT"
+  - "DOMAIN-SUFFIX,bytegecko.com,DIRECT"
+  - "DOMAIN-SUFFIX,ecombdapi.com,DIRECT"
+  - "DOMAIN-SUFFIX,doubaocdn.com,DIRECT"
+  - "DOMAIN-SUFFIX,toutiaostatic.com,DIRECT"
+  - "DOMAIN-SUFFIX,didistatic.com,DIRECT"
+  - "DOMAIN-SUFFIX,qishui.com,DIRECT"
+  - "DOMAIN-SUFFIX,bdcgslb.com,DIRECT"
+  - "DOMAIN-SUFFIX,bytemastatic.com,DIRECT"
+  - "DOMAIN-SUFFIX,byteeffecttos.com,DIRECT"
+  - "DOMAIN-SUFFIX,ecombdimg.com,DIRECT"
+  - "DOMAIN-SUFFIX,volces.com,DIRECT"
+  - "DOMAIN-SUFFIX,volccdn.com,DIRECT"
+  - "DOMAIN-SUFFIX,ingest.sentry.io,ADBLOCK"
+  - "DOMAIN-SUFFIX,ingest.us.sentry.io,ADBLOCK"
+  - "DOMAIN-SUFFIX,ingest.de.sentry.io,ADBLOCK"
+  - "DOMAIN,static.cloudflareinsights.com,ADBLOCK"
+  - "DOMAIN-SUFFIX,anthropic.com,AI"
+  - "DOMAIN-SUFFIX,claude.ai,AI"
+  - "DOMAIN-SUFFIX,claude.usercontent.com,AI"
+  - "DOMAIN-SUFFIX,openai.com,AI"
+  - "DOMAIN-SUFFIX,chatgpt.com,AI"
+  - "DOMAIN-SUFFIX,oaistatic.com,AI"
+  - "DOMAIN-SUFFIX,oaiusercontent.com,AI"
+  - "DOMAIN-SUFFIX,sora.com,AI"
+  - "DOMAIN-SUFFIX,gemini.google.com,AI"
+  - "DOMAIN-SUFFIX,aistudio.google.com,AI"
+  - "DOMAIN-SUFFIX,generativelanguage.googleapis.com,AI"
+  - "DOMAIN-SUFFIX,bard.google.com,AI"
+  - "DOMAIN-SUFFIX,ai.google.dev,AI"
+  - "DOMAIN-SUFFIX,notebooklm.google,AI"
+  - "DOMAIN-SUFFIX,notebooklm.google.com,AI"
+  - "DOMAIN-SUFFIX,labs.google,AI"
+  - "DOMAIN-SUFFIX,deepmind.google,AI"
+  - "DOMAIN-SUFFIX,deepmind.com,AI"
+  - "DOMAIN-SUFFIX,generativeai.google,AI"
+  - "DOMAIN-SUFFIX,makersuite.google.com,AI"
+  - "DOMAIN-SUFFIX,alkalimakersuite-pa.clients6.google.com,AI"
+  - "DOMAIN-SUFFIX,proactivebackend-pa.googleapis.com,AI"
+  - "DOMAIN-SUFFIX,robinfrontend-pa.googleapis.com,AI"
+  - "DOMAIN-SUFFIX,geller-pa.googleapis.com,AI"
+  - "DOMAIN-SUFFIX,antigravity.google,AI"
+  - "DOMAIN-SUFFIX,x.ai,AI"
+  - "DOMAIN-SUFFIX,grok.com,AI"
+  - "DOMAIN-SUFFIX,cursor.com,AI"
+  - "DOMAIN-SUFFIX,cursor.sh,AI"
+  - "DOMAIN-SUFFIX,cursorapi.com,AI"
+  - "DOMAIN-SUFFIX,cursorvm.com,AI"
+  - "DOMAIN-SUFFIX,todesktop.com,AI"
+  - "DOMAIN-SUFFIX,perplexity.ai,AI"
+  - "DOMAIN-SUFFIX,pplx.ai,AI"
+  - "DOMAIN-SUFFIX,poe.com,AI"
+  - "DOMAIN-SUFFIX,midjourney.com,AI"
+  - "DOMAIN-SUFFIX,mistral.ai,AI"
+  - "DOMAIN-SUFFIX,cohere.com,AI"
+  - "DOMAIN-SUFFIX,meta.ai,AI"
+  - "DOMAIN-SUFFIX,simular.ai,AI"
+  - "DOMAIN,gemini.gstatic.com,AI"
+  - "DOMAIN-SUFFIX,metaaivm.com,AI"
+  - "DOMAIN-SUFFIX,today.ai,AI"
+  - "DOMAIN-SUFFIX,litellm.ai,AI"
+  - "RULE-SET,bm7_openai,AI"
+  - "RULE-SET,bm7_claude,AI"
+  - "RULE-SET,bm7_gemini,AI"
+  - "RULE-SET,bm7_copilot,AI"
+  - "DOMAIN,apple-relay.apple.com,APPLE_AI"
+  - "DOMAIN,apple-relay.cloudflare.com,APPLE_AI"
+  - "DOMAIN,cp4.cloudflare.com,APPLE_AI"
+  - "DOMAIN,smoot.apple.com,APPLE_AI"
+  - "DOMAIN-SUFFIX,paypal.com,CRYPTO"
+  - "DOMAIN,app-analytics-services.com,ADBLOCK"
+  - "DOMAIN,googleads.g.doubleclick-cn.net,ADBLOCK"
+  - "DOMAIN-SUFFIX,app-ads-services.com,ADBLOCK"
+  - "DOMAIN-SUFFIX,hightouch-events.com,ADBLOCK"
+  - "DOMAIN-SUFFIX,hotjar.com,ADBLOCK"
+  - "DOMAIN-SUFFIX,adjust.com,ADBLOCK"
+  - "RULE-SET,acl4ssr_unban,DIRECT"
+  - "RULE-SET,acl4ssr_ban_ad,ADBLOCK"
+  - "RULE-SET,acl4ssr_ban_program_ad,ADBLOCK"
+  - "RULE-SET,acl4ssr_apple,APPLE"
+  - "RULE-SET,acl4ssr_telegram,TELEGRAM"
+  - "RULE-SET,acl4ssr_youtube,STREAMING"
+  - "RULE-SET,acl4ssr_netflix,STREAMING"
+  - "RULE-SET,bm7_disney,STREAMING"
+  - "RULE-SET,acl4ssr_hbo,STREAMING"
+  - "RULE-SET,bm7_amazon_prime_video,STREAMING"
+  - "RULE-SET,acl4ssr_hulu,STREAMING"
+  - "RULE-SET,acl4ssr_twitch,STREAMING"
+  - "DOMAIN-SUFFIX,youtube.com,STREAMING"
+  - "DOMAIN-SUFFIX,youtu.be,STREAMING"
+  - "DOMAIN-SUFFIX,googlevideo.com,STREAMING"
+  - "DOMAIN-SUFFIX,ytimg.com,STREAMING"
+  - "DOMAIN-SUFFIX,netflix.com,STREAMING"
+  - "DOMAIN-SUFFIX,nflxvideo.net,STREAMING"
+  - "DOMAIN-SUFFIX,nflxso.net,STREAMING"
+  - "DOMAIN-SUFFIX,nflximg.net,STREAMING"
+  - "DOMAIN-SUFFIX,fast.com,STREAMING"
+  - "DOMAIN-SUFFIX,disneyplus.com,STREAMING"
+  - "DOMAIN-SUFFIX,disney-plus.net,STREAMING"
+  - "DOMAIN-SUFFIX,bamgrid.com,STREAMING"
+  - "DOMAIN-SUFFIX,hbo.com,STREAMING"
+  - "DOMAIN-SUFFIX,hbomax.com,STREAMING"
+  - "DOMAIN-SUFFIX,max.com,STREAMING"
+  - "DOMAIN-SUFFIX,primevideo.com,STREAMING"
+  - "DOMAIN-SUFFIX,hulu.com,STREAMING"
+  - "DOMAIN-SUFFIX,twitch.tv,STREAMING"
+  - "DOMAIN-SUFFIX,github.com,DEVELOPER"
+  - "DOMAIN-SUFFIX,githubusercontent.com,DEVELOPER"
+  - "DOMAIN-SUFFIX,githubassets.com,DEVELOPER"
+  - "DOMAIN-SUFFIX,github.io,DEVELOPER"
+  - "DOMAIN-SUFFIX,gitlab.com,DEVELOPER"
+  - "DOMAIN-SUFFIX,pypi.org,DEVELOPER"
+  - "DOMAIN-SUFFIX,pythonhosted.org,DEVELOPER"
+  - "DOMAIN-SUFFIX,npmjs.com,DEVELOPER"
+  - "DOMAIN-SUFFIX,npmjs.org,DEVELOPER"
+  - "DOMAIN-SUFFIX,docker.com,DEVELOPER"
+  - "DOMAIN-SUFFIX,docker.io,DEVELOPER"
+  - "DOMAIN-SUFFIX,huggingface.co,DEVELOPER"
+  - "DOMAIN-SUFFIX,hf.co,DEVELOPER"
+  - "DOMAIN-SUFFIX,notion.so,OVERSEAS"
+  - "DOMAIN-SUFFIX,steampowered.com,OVERSEAS"
+  - "DOMAIN-SUFFIX,steamcommunity.com,OVERSEAS"
+  - "DOMAIN-SUFFIX,steamstatic.com,OVERSEAS"
+  - "DOMAIN-SUFFIX,google.co.jp,OVERSEAS"
+  - "DOMAIN-SUFFIX,googleapis.com,OVERSEAS"
+  - "DOMAIN-SUFFIX,googleusercontent.com,OVERSEAS"
+  - "DOMAIN,www.googletagmanager.com,OVERSEAS"
+  - "DOMAIN-SUFFIX,x.com,OVERSEAS"
+  - "DOMAIN-SUFFIX,twitter.com,OVERSEAS"
+  - "DOMAIN-SUFFIX,instagram.com,OVERSEAS"
+  - "DOMAIN-SUFFIX,facebook.com,OVERSEAS"
+  - "DOMAIN-SUFFIX,fbcdn.net,OVERSEAS"
+  - "DOMAIN-SUFFIX,gmail.com,OVERSEAS"
+  - "DOMAIN-SUFFIX,google.com,OVERSEAS"
+  - "DOMAIN-SUFFIX,twimg.com,OVERSEAS"
+  - "DOMAIN-SUFFIX,gstatic.com,OVERSEAS"
+  - "DOMAIN-SUFFIX,framer.com,OVERSEAS"
+  - "DOMAIN-SUFFIX,revenuecat.com,OVERSEAS"
+  - "DOMAIN-SUFFIX,framerusercontent.com,OVERSEAS"
+  - "DOMAIN-SUFFIX,facebook.net,OVERSEAS"
+  - "DOMAIN-SUFFIX,reddit.com,OVERSEAS"
+  - "DOMAIN-SUFFIX,t.co,OVERSEAS"
+  - "DOMAIN-SUFFIX,redditstatic.com,OVERSEAS"
+  - "RULE-SET,acl4ssr_china_domain,DIRECT"
+  - "RULE-SET,acl4ssr_china_media,DIRECT"
+  - "GEOIP,CN,DIRECT,no-resolve"
+  - "MATCH,OVERSEAS"

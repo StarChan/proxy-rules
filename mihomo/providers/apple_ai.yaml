@@ -1,0 +1,6 @@
+# APPLE_AI Mihomo classical provider (V3.0.0 · 2026-12-30)
+payload:
+  - "DOMAIN,apple-relay.apple.com"
+  - "DOMAIN,apple-relay.cloudflare.com"
+  - "DOMAIN,cp4.cloudflare.com"
+  - "DOMAIN,smoot.apple.com"
